@@ -163,3 +163,6 @@ main.doc > section { background: none; padding: 2.5rem 0 0; }
 @media (max-width: 26rem) { .top nav a { padding-inline: 0.35rem; font-size: 0.95rem; } .top nav { gap: 0.1rem; } }
 span.ico { width: 20px; height: 20px; }
 @media (max-width: 40rem) { tbody span.ico { width: 14px; height: 14px; } }
+.top nav .ico, .hero .button .ico { fill: currentColor; }
+.top nav a { gap: 0.35rem; }
+.hero .button { display: inline-flex; align-items: center; gap: 0.5rem; }
