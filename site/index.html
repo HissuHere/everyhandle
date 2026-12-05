@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EveryHandle: open-source MCP server for your social accounts</title>
+    <meta name="description" content="Let your AI agent prepare posts and keep your profile matching across platforms. Open source, runs on your computer, you approve everything." />
+    <link rel="canonical" href="https://everyhandle.hissu.me/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Hasnain Amir" />
+    <meta name="theme-color" content="#5B45E0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EveryHandle" />
+    <meta property="og:url" content="https://everyhandle.hissu.me/" />
+    <meta property="og:title" content="EveryHandle: open-source MCP server for your social accounts" />
+    <meta property="og:description" content="Your agent prepares posts and profile changes. You approve. It runs on your computer." />
+    <meta property="og:image" content="https://everyhandle.hissu.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The EveryHandle logo beside the words: change it once." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://everyhandle.hissu.me/og-image.png" />
+    <!--JSONLD-->
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!--HEADER-->
+
+    <main id="content">
+      <section class="hero">
+        <div class="pitch">
+          <h1>Change it once. Your agent does the rounds.</h1>
+          <p>EveryHandle is a free, open-source tool for your AI agent. It prepares posts and profile changes for your social accounts. Nothing is sent until you approve it.</p>
+          <p class="actions"><a class="button" href="#setup">Set it up</a><a class="button quiet" href="/docs">Read the docs</a></p>
+        </div>
+        <svg class="flow" viewBox="0 0 420 340" role="img" aria-label="One change going from EveryHandle to Bluesky, Mastodon, Telegram, Instagram and YouTube">
+<path class="wire" d="M118 170 C200 170 190 40 272 40"/><path class="pulse" style="--d:0s" pathLength="100" d="M118 170 C200 170 190 40 272 40"/>
+<path class="wire" d="M118 170 C200 170 190 105 272 105"/><path class="pulse" style="--d:0.18s" pathLength="100" d="M118 170 C200 170 190 105 272 105"/>
+<path class="wire" d="M118 170 C200 170 190 170 272 170"/><path class="pulse" style="--d:0.36s" pathLength="100" d="M118 170 C200 170 190 170 272 170"/>
+<path class="wire" d="M118 170 C200 170 190 235 272 235"/><path class="pulse" style="--d:0.54s" pathLength="100" d="M118 170 C200 170 190 235 272 235"/>
+<path class="wire" d="M118 170 C200 170 190 300 272 300"/><path class="pulse" style="--d:0.72s" pathLength="100" d="M118 170 C200 170 190 300 272 300"/>
+<g transform="translate(8 115) scale(1.72)"><rect width="64" height="64" rx="15" fill="#fff"/><path d="M44 16H19V48H44M19 32H44" fill="none" stroke="#5B45E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#5B45E0"><circle cx="45" cy="16" r="6"/><circle cx="45" cy="32" r="6"/><circle cx="45" cy="48" r="6"/></g></g>
+<g class="chip" style="--d:0s"><rect x="272" y="18" width="140" height="44" rx="22"/><svg x="284" y="26" width="28" height="28"><!--ICON:Bluesky--></svg><text x="355" y="46">Bluesky</text></g>
+<g class="chip" style="--d:0.18s"><rect x="272" y="83" width="140" height="44" rx="22"/><svg x="284" y="91" width="28" height="28"><!--ICON:Mastodon--></svg><text x="355" y="111">Mastodon</text></g>
+<g class="chip" style="--d:0.36s"><rect x="272" y="148" width="140" height="44" rx="22"/><svg x="284" y="156" width="28" height="28"><!--ICON:Telegram--></svg><text x="355" y="176">Telegram</text></g>
+<g class="chip" style="--d:0.54s"><rect x="272" y="213" width="140" height="44" rx="22"/><svg x="284" y="221" width="28" height="28"><!--ICON:Instagram--></svg><text x="355" y="241">Instagram</text></g>
+<g class="chip" style="--d:0.72s"><rect x="272" y="278" width="140" height="44" rx="22"/><svg x="284" y="286" width="28" height="28"><!--ICON:YouTube--></svg><text x="355" y="306">YouTube</text></g>
+</svg>
+      </section>
+
+      <section id="how">
+        <h2>Your agent drafts. You approve.</h2>
+        <div id="stage" aria-hidden="true"></div>
+        <pre class="chat"><b>You</b>    Post "Version 2 is out" to Bluesky and Mastodon on Friday at 6pm.
+
+<b>Agent</b>  Here is the plan (3f9a1c2e). Not sent yet.
+       Bluesky   "Version 2 is out"
+       Mastodon  "Version 2 is out"
+       To send it, run:  everyhandle approve 3f9a1c2e
+
+<b>You</b>    $ everyhandle approve 3f9a1c2e
+       Type "yes" to send: yes</pre>
+        <p>The agent has no tool that can approve. Approving happens in your own terminal.</p>
+      </section>
+
+      <section id="platforms">
+        <h2>What works where</h2>
+        <p>“By hand” means EveryHandle sizes the photo, fits the bio, and gives you the page to open.</p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Platform support table">
+          <!--TABLE-->
+        </div>
+        <p class="note">Instagram and Threads need files at a public web address. X charges you for each post. <a href="/docs">Read the docs</a> for every detail.</p>
+      </section>
+
+      <section id="private">
+        <h2>Your logins stay with you</h2>
+        <p>There is no EveryHandle server holding your accounts. The tool runs on your computer, keeps tokens in your system keychain where it can, and talks to each platform's official API directly. You make your own developer keys where a platform asks for them.</p>
+        <p>It will not follow, like or message people, scrape pages, or sign in with your main password.</p>
+      </section>
+
+      <section id="setup">
+        <h2>Set up</h2>
+        <ol>
+          <li>
+            <h3>Install</h3>
+            <p>You need Node 22.13 or newer. From a copy of the code, run:</p>
+            <pre><code>npm install
+npm install -g .</code></pre>
+          </li>
+          <li>
+            <h3>Try it with the pretend account</h3>
+            <pre><code>everyhandle init
+everyhandle connect demo
+everyhandle post "Hello"</code></pre>
+          </li>
+          <li>
+            <h3>Add it to your agent</h3>
+            <p>For Claude Code:</p>
+            <pre><code>claude mcp add everyhandle -- everyhandle mcp</code></pre>
+            <p>For other MCP apps:</p>
+            <pre><code>{ "mcpServers": { "everyhandle": { "command": "everyhandle", "args": ["mcp"] } } }</code></pre>
+          </li>
+        </ol>
+        <p>Scheduled posts go out only while your computer is on and either your agent or <code>everyhandle worker</code> is running.</p>
+      </section>
+
+      <section id="questions">
+        <h2>Questions</h2>
+        <!--FAQ-->
+      </section>
+    </main>
+
+    <!--FOOTER-->
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

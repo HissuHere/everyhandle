@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Docs | EveryHandle</title>
+    <meta name="description" content="How EveryHandle works: setup, connecting accounts, profile sync, posting, scheduling, approval, commands and agent tools." />
+    <link rel="canonical" href="https://everyhandle.hissu.me/docs" />
+    <meta name="theme-color" content="#5B45E0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EveryHandle" />
+    <meta property="og:url" content="https://everyhandle.hissu.me/docs" />
+    <meta property="og:title" content="Docs | EveryHandle" />
+    <meta property="og:description" content="How EveryHandle works: setup, posting, profile sync, approval and commands." />
+    <meta property="og:image" content="https://everyhandle.hissu.me/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The EveryHandle logo beside the words: change it once." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://everyhandle.hissu.me/og-image.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!--HEADER-->
+    <div class="docs">
+      <nav class="toc" aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#agent">Add to your agent</a>
+        <a href="#accounts">Connect accounts</a>
+        <a href="#profile">Keep profiles matching</a>
+        <a href="#posting">Posting and scheduling</a>
+        <a href="#approval">Approving</a>
+        <a href="#byhand">Steps you finish</a>
+        <a href="#undo">Undo, cancel, pause</a>
+        <a href="#abilities">What each platform can do</a>
+        <a href="#commands">All commands</a>
+        <a href="#tools">Agent tools</a>
+        <a href="#safety">Safety and your data</a>
+        <a href="#help">When something goes wrong</a>
+      </nav>
+      <main class="doc" id="content">
+        <h1>Docs</h1>
+        <p>Everything EveryHandle does, and what it does not.</p>
+<section id="how">
+<h2>How it works</h2>
+<p>EveryHandle runs on your computer. Your agent talks to it. Every change goes through three steps.</p>
+<ol><li><strong>Plan.</strong> You ask your agent. It prepares a plan that lists each platform, the exact text and files, and any problem. Nothing is sent.</li>
+<li><strong>Approve.</strong> You read the plan in your own terminal and type <code>yes</code>.</li>
+<li><strong>Send.</strong> EveryHandle calls each platform's official API and reports each result separately: done, waiting for you, failed or not possible.</li></ol>
+</section>
+<section id="install">
+<h2>Install</h2>
+<p>You need Node 22.13 or newer. From a copy of the code:</p><pre><code>npm install
+npm install -g .</code></pre>
+<p>Then try it with the pretend account. Nothing leaves your computer.</p><pre><code>everyhandle init
+everyhandle connect demo
+everyhandle post "Hello"</code></pre>
+</section>
+<section id="agent">
+<h2>Add to your agent</h2>
+<p>For Claude Code:</p><pre><code>claude mcp add everyhandle -- everyhandle mcp</code></pre><p>For other apps that support MCP:</p><pre><code>{ "mcpServers": { "everyhandle": { "command": "everyhandle", "args": ["mcp"] } } }</code></pre>
+<p>Then ask in your own words. For example: “Which of my profiles are out of date?” or “Prepare this post for Bluesky and Mastodon on Friday at 6pm.”</p>
+</section>
+<section id="accounts">
+<h2>Connect accounts</h2>
+<p>You connect accounts yourself in the terminal. Your agent cannot do it. Open a platform for its steps.</p>
+<!--GUIDES-->
+</section>
+<section id="profile">
+<h2>Keep profiles matching</h2>
+<p>One identity file holds the name, bios, link and pictures your profiles should match. It lives at <code>.everyhandle/identity.yaml</code> in your home folder.</p>
+<pre><code>everyhandle identity set --name "Sam Rivera" --bio "I build small tools." --avatar me.jpg
+everyhandle profile diff
+everyhandle profile sync
+everyhandle profile sync --to bluesky,mastodon --fields name,bio</code></pre>
+<p>The file looks like this. Picture paths are relative to the file itself.</p>
+<pre><code>name: Sam Rivera
+bio:
+  short: I build small tools.
+  medium: I build small tools and write about them.
+  long: I build small tools and write about them every Friday.
+link: https://example.com
+avatar: me.jpg
+banner: banner.jpg</code></pre>
+<ul><li>You can write a short, medium and long bio. <code>--bio</code> sets the short one. For the others, edit the file or ask your agent. Each platform gets the longest one that fits. If none fits, the shortest is trimmed.</li>
+<li>Pictures are cropped and resized for each platform when the optional image library is installed, which it normally is.</li>
+<li>Where a platform does not allow a change, you get the text, the picture and the page to open.</li>
+<li>The link field is stored but not sent to platforms. Highlights are not handled.</li>
+<li><code>profile diff</code> compares names and bios, not pictures.</li></ul>
+</section>
+<section id="posting">
+<h2>Posting and scheduling</h2>
+<pre><code>everyhandle post "Version 2 is out" --to bluesky,mastodon
+everyhandle post "Launch day" --file photo.jpg --alt "The new app" --at 2026-12-11T18:00
+everyhandle post "New photo" --to instagram --url https://example.com/photo.jpg
+everyhandle post "Demo" --to youtube --file demo.mp4 --title "Demo" --privacy public</code></pre>
+<ul><li>Without <code>--to</code>, the post goes to every connected account.</li>
+<li>Files can be JPG, PNG, WEBP, GIF, MP4 or MOV. If a file changes after you approve it, it is refused.</li>
+<li>The plan tells you before you approve if text is too long or a file will not work.</li>
+<li>Scheduled posts are checked every 30 seconds. Your computer must be on, with your agent open or <code>everyhandle worker</code> running.</li>
+<li>A post more than 6 hours late is marked missed and not sent.</li></ul>
+</section>
+<section id="approval">
+<h2>Approving</h2>
+<pre><code>everyhandle queue
+everyhandle show 3f9a1c2e
+everyhandle approve 3f9a1c2e</code></pre>
+<p>Approving needs a real terminal and the word <code>yes</code>. Your agent has no tool that can approve. An agent that you allow to control your terminal could get around this, so keep an eye on what it may run.</p>
+</section>
+<section id="byhand">
+<h2>Steps you finish</h2>
+<p>Some platforms have no way to make a change through their API. EveryHandle then marks that platform “waiting for you” and shows the page to open, the text to paste and the prepared photo. When you are finished:</p><pre><code>everyhandle done 3f9a1c2e instagram</code></pre>
+</section>
+<section id="undo">
+<h2>Undo, cancel, pause</h2>
+<pre><code>everyhandle cancel 3f9a1c2e
+everyhandle undo 3f9a1c2e
+everyhandle pause
+everyhandle resume</code></pre>
+<ul><li><strong>Cancel</strong> works before a plan is sent.</li>
+<li><strong>Undo</strong> makes a new plan, which you also approve. It deletes posts where the platform allows it, and puts back old names and bios where they could be read.</li>
+<li>Old photos and banners are not put back automatically.</li>
+<li><strong>Pause</strong> stops all sending until you resume.</li></ul>
+</section>
+<section id="abilities">
+<h2>What each platform can do</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Platform support table"><!--TABLE--></div>
+<h3>Limits and deleting</h3><div class="scroll" tabindex="0" role="region" aria-label="Text limits table"><!--LIMITS--></div>
+</section>
+<section id="commands">
+<h2>All commands</h2>
+<p>Every command starts with <code>everyhandle</code>.</p><div class="scroll"><table class="ref"><tbody><tr><th scope="row"><code>init</code></th><td>Create your identity file.</td></tr>
+<tr><th scope="row"><code>connect &lt;platform&gt;</code></th><td>Connect an account. Try <code>demo</code>.</td></tr>
+<tr><th scope="row"><code>disconnect &lt;platform&gt;</code></th><td>Remove the account and its token.</td></tr>
+<tr><th scope="row"><code>platforms</code></th><td>List what each platform can do.</td></tr>
+<tr><th scope="row"><code>doctor</code></th><td>Check saved logins.</td></tr>
+<tr><th scope="row"><code>identity</code></th><td>Show your identity file.</td></tr>
+<tr><th scope="row"><code>identity set</code></th><td>Change it: <code>--name --bio --link --avatar --banner</code>.</td></tr>
+<tr><th scope="row"><code>profile diff</code></th><td>Show which profiles differ from your identity.</td></tr>
+<tr><th scope="row"><code>profile sync</code></th><td>Prepare profile changes: <code>--to --fields</code>.</td></tr>
+<tr><th scope="row"><code>post "text"</code></th><td>Prepare a post: <code>--to --file --url --alt --at --title --privacy</code>.</td></tr>
+<tr><th scope="row"><code>queue</code></th><td>Plans waiting for you or for their time.</td></tr>
+<tr><th scope="row"><code>history</code></th><td>Recent plans.</td></tr>
+<tr><th scope="row"><code>show &lt;id&gt;</code></th><td>One plan and its results.</td></tr>
+<tr><th scope="row"><code>approve &lt;id&gt;</code></th><td>Send it, after you type yes.</td></tr>
+<tr><th scope="row"><code>cancel &lt;id&gt;</code></th><td>Cancel a plan that has not been sent.</td></tr>
+<tr><th scope="row"><code>done &lt;id&gt; &lt;platform&gt;</code></th><td>Say you finished a by-hand step.</td></tr>
+<tr><th scope="row"><code>undo &lt;id&gt;</code></th><td>Prepare the reverse of a finished plan.</td></tr>
+<tr><th scope="row"><code>pause / resume</code></th><td>Stop or restart all sending.</td></tr>
+<tr><th scope="row"><code>worker</code></th><td>Keep running to send scheduled posts.</td></tr>
+<tr><th scope="row"><code>mcp</code></th><td>Start the server your agent talks to.</td></tr></tbody></table></div>
+</section>
+<section id="tools">
+<h2>Agent tools</h2>
+<p>These are the 12 tools your agent gets. None of them can approve, connect an account or publish on its own.</p><div class="scroll"><table class="ref"><tbody><tr><th scope="row"><code>accounts_list</code></th><td>Connected accounts and what every platform can do.</td></tr>
+<tr><th scope="row"><code>accounts_check</code></th><td>Check that saved logins still work.</td></tr>
+<tr><th scope="row"><code>identity_get</code></th><td>Read the identity file.</td></tr>
+<tr><th scope="row"><code>identity_set</code></th><td>Update the identity file. Changes no live profile.</td></tr>
+<tr><th scope="row"><code>profile_diff</code></th><td>Compare live profiles with the identity file.</td></tr>
+<tr><th scope="row"><code>profile_plan</code></th><td>Prepare a profile sync for you to approve.</td></tr>
+<tr><th scope="row"><code>post_plan</code></th><td>Prepare a post, now or later. Can use different text for each platform.</td></tr>
+<tr><th scope="row"><code>plan_status</code></th><td>A plan and its result on each platform.</td></tr>
+<tr><th scope="row"><code>queue_list</code></th><td>Plans waiting.</td></tr>
+<tr><th scope="row"><code>history_list</code></th><td>Recent plans.</td></tr>
+<tr><th scope="row"><code>plan_cancel</code></th><td>Cancel an unsent plan.</td></tr>
+<tr><th scope="row"><code>plan_undo</code></th><td>Prepare the reverse of a finished plan.</td></tr></tbody></table></div>
+</section>
+<section id="safety">
+<h2>Safety and your data</h2>
+<ul><li>No EveryHandle server holds your accounts. The tool talks to each platform directly.</li>
+<li>Tokens go in your system keychain, or in a private file where there is none. They are kept out of results and logs.</li>
+<li>Plans, results and your identity file are in the <code>.everyhandle</code> folder in your home folder. Set <code>EVERYHANDLE_HOME</code> to move it.</li>
+<li>At most 20 posts per platform in any 24 hours.</li>
+<li>It does not follow, like or message people, scrape pages or ask for your main password.</li>
+<li>Your AI app sees what the tool returns to it.</li></ul>
+</section>
+<section id="help">
+<h2>When something goes wrong</h2>
+<dl><dt>A login stopped working</dt><dd>Run <code>everyhandle doctor</code>, then connect that platform again. Some tokens expire often.</dd>
+<dt>“Approval needs you at a real terminal”</dt><dd>Run the approve command yourself, not through your agent.</dd>
+<dt>A scheduled post did not go out</dt><dd>Check that your computer was on and the worker or your agent was running. Run <code>everyhandle history</code>.</dd>
+<dt>“It may or may not have gone through”</dt><dd>The connection broke while sending. Look at the platform before trying again.</dd>
+<dt>“Daily safety limit reached”</dt><dd>Wait until fewer than 20 posts were sent to that platform in the last 24 hours.</dd></dl>
+</section>
+      </main>
+    </div>
+    <!--FOOTER-->
+    <script type="module" src="/docs.js"></script>
+  </body>
+</html>

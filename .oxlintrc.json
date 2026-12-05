@@ -1,0 +1,6 @@
+{
+  "ignorePatterns": [
+    "site/kit/**",
+    "site/dist/**"
+  ]
+}
