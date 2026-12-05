@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "npm run site:build",
+  "outputDirectory": "site/dist",
+  "cleanUrls": true,
+  "trailingSlash": false
+}
