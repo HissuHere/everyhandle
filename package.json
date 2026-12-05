@@ -4,7 +4,7 @@
   "description": "Open-source MCP server and CLI that lets your AI agent post, schedule and keep your social profiles matching. Runs on your computer.",
   "type": "module",
   "license": "MIT",
-  "author": "Hasnain Amir",
+  "author": "Hasnain Amer",
   "bin": {
     "everyhandle": "src/cli/index.js"
   },
