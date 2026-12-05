@@ -53,5 +53,6 @@
     "simple-icons": "^16.39.0",
     "vite": "^8.4.1"
   },
+  "repository": { "type": "git", "url": "git+https://github.com/HissuHere/everyhandle.git" },
   "homepage": "https://everyhandle.hissu.me"
 }

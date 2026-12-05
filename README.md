@@ -6,6 +6,8 @@ Open source (MIT). Runs on your computer.
 ## Try it in two minutes
 Built and tested on Node 26 (Node 22.13 or newer should work). Nothing leaves your computer.
 ```
+git clone https://github.com/HissuHere/everyhandle.git
+cd everyhandle
 npm install
 npm install -g .
 everyhandle init
