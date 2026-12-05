@@ -64,6 +64,7 @@ writeFileSync(out("public/llms.txt"), `# EveryHandle
 > Open-source (MIT) MCP server and CLI. An AI agent prepares social posts and profile changes; the user approves each one in a terminal. Runs on the user's computer. Official APIs only.
 
 - Docs: ${SITE}/docs
+- Source code: https://github.com/HissuHere/everyhandle
 - Platforms and limits: ${SITE}/#platforms
 - Set up: ${SITE}/#setup
 - Questions: ${SITE}/#questions

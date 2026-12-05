@@ -3,6 +3,7 @@
 > Open-source (MIT) MCP server and CLI. An AI agent prepares social posts and profile changes; the user approves each one in a terminal. Runs on the user's computer. Official APIs only.
 
 - Docs: https://everyhandle.hissu.me/docs
+- Source code: https://github.com/HissuHere/everyhandle
 - Platforms and limits: https://everyhandle.hissu.me/#platforms
 - Set up: https://everyhandle.hissu.me/#setup
 - Questions: https://everyhandle.hissu.me/#questions
